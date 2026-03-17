@@ -168,7 +168,7 @@ const FacilitiesSection = () => {
             <p className="text-white/90 text-sm md:text-lg leading-relaxed">
               We continuously upgrade and add new facilities to ensure your event 
               exceeds all expectations. Experience luxury like never before at 
-              Majestic Cerimonials.
+              Majestic Ceremonials.
             </p>
           </div>
         </div>

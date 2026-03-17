@@ -47,7 +47,7 @@ const Navigation = () => {
             className="cursor-pointer"
           >
             <h2 className="text-2xl font-playfair font-bold luxury-text-gradient">
-              Majestic Cerimonials
+              Majestic Ceremonials
             </h2>
           </div>
 

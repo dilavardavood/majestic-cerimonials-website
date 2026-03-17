@@ -84,6 +84,7 @@ const GallerySection = () => {
                     src={image.src}
                     alt={image.alt}
                     className="w-full h-48 object-cover"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
@@ -121,6 +122,7 @@ const GallerySection = () => {
                 src={image.src}
                 alt={image.alt}
                 className="w-full h-80 object-cover group-hover:scale-110 elegant-transition"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-royal opacity-0 group-hover:opacity-60 elegant-transition flex items-center justify-center">
                 <div className="text-center text-white transform translate-y-4 group-hover:translate-y-0 elegant-transition">
@@ -170,6 +172,7 @@ const GallerySection = () => {
                 src={galleryImages[selectedImage].src}
                 alt={galleryImages[selectedImage].alt}
                 className="max-w-full max-h-[70vh] md:max-h-[80vh] object-contain rounded-lg"
+                loading="lazy"
                 onClick={(e) => e.stopPropagation()}
               />
               {/* Image caption on mobile */}

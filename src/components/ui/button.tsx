@@ -15,7 +15,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        // Luxury variants for Majestic Cerimonials
+        // Luxury variants for Majestic Ceremonials
         luxury: "bg-gradient-royal text-white border border-accent/30 hover:shadow-royal elegant-transition hover:scale-105",
         gold: "bg-gradient-gold text-primary hover:shadow-gold elegant-transition hover:scale-105",
         royal: "bg-royal text-royal-foreground border border-accent/20 hover:bg-royal/90 hover:shadow-elegant elegant-transition",

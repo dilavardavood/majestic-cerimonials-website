@@ -12,7 +12,7 @@ const Footer = () => {
           {/* Logo & Description */}
           <div className="lg:col-span-2">
             <h3 className="text-3xl font-playfair font-bold luxury-text-gradient mb-4">
-              Majestic Cerimonials
+              Majestic Ceremonials
             </h3>
             <p className="text-white/80 leading-relaxed mb-6 max-w-md">
               Kerala's premier convention center where elegance meets celebration. 
@@ -83,10 +83,10 @@ const Footer = () => {
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-accent flex-shrink-0" />
                 <a 
-                  href="mailto:info@majesticcerimonials.com" 
+                  href="mailto:info@majesticceremonials.com" 
                   className="text-white/80 hover:text-accent elegant-transition text-sm"
                 >
-                  info@majesticcerimonials.com
+                  info@majesticceremonials.com
                 </a>
               </div>
             </div>
@@ -99,7 +99,7 @@ const Footer = () => {
         <div className="container-luxury px-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-white/60 text-sm text-center md:text-left">
-              © {currentYear} Majestic Cerimonials. All rights reserved. | 
+              © {currentYear} Majestic Ceremonials. All rights reserved. | 
               Designed with <Heart className="w-4 h-4 text-accent inline mx-1" /> for celebrations.
             </p>
             

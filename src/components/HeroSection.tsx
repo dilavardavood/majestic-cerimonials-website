@@ -39,7 +39,7 @@ const HeroSection = () => {
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-playfair font-bold mb-6 text-shadow-gold">
             <span className="luxury-text-gradient">Majestic</span>
             <br />
-            Cerimonials
+            Ceremonials
           </h1>
           
           {/* Tagline */}

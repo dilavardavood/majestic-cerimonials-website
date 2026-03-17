@@ -37,7 +37,7 @@ const AboutSection = () => {
             </h2>
             
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Majestic Cerimonials stands as Kerala's premier convention center, 
+              Majestic Ceremonials stands as Kerala's premier convention center, 
               where timeless elegance meets modern sophistication. Our heritage 
               of excellence spans decades, creating magical moments for countless 
               families and their most treasured celebrations.

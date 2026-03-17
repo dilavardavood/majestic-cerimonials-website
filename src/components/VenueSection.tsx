@@ -134,6 +134,7 @@ const VenueSection = () => {
                     src={venue.image}
                     alt={venue.title}
                     className="w-full h-[400px] md:h-[500px] object-cover rounded-lg royal-shadow group-hover:shadow-gold elegant-transition"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-lg"></div>
                 </div>

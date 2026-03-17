@@ -24,8 +24,8 @@ const ContactSection = () => {
       icon: Mail,
       title: 'Email',
       details: [
-        'info@majesticcerimonials.com',
-        'bookings@majesticcerimonials.com'
+        'info@majesticceremonials.com',
+        'bookings@majesticceremonials.com'
       ]
     },
     {
@@ -137,13 +137,13 @@ const ContactSection = () => {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Majestic Cerimonials Location"
+                  title="Majestic Ceremonials Location"
                 ></iframe>
               </div>
               
               {/* Map Overlay Info */}
               <div className="absolute bottom-4 left-4 right-4 bg-card/95 backdrop-blur-sm p-4 rounded-lg border border-accent/20">
-                <h5 className="font-semibold text-primary mb-1">Majestic Cerimonials</h5>
+                <h5 className="font-semibold text-primary mb-1">Majestic Ceremonials</h5>
                 <p className="text-sm text-muted-foreground">
                   Koprakalam Juma Masjid Road, Triprayar, Kerala – 680566
                 </p>

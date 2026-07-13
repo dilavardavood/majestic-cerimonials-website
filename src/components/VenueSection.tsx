@@ -61,17 +61,17 @@ const VenueSection = () => {
   ];
 
   return (
-    <section id="venue" className="section-padding relative overflow-hidden" style={{ background: 'hsl(0 0% 4%)' }}>
+    <section id="venue" className="section-padding relative overflow-hidden" style={{ background: 'hsl(30 30% 97%)' }}>
       {/* Soft background pattern */}
-      <div className="absolute inset-0 opacity-40 animate-float"
-        style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, hsl(0 95% 10%) 0%, transparent 40%)', animationDuration: '10s' }} />
+      <div className="absolute inset-0 opacity-70 animate-float"
+        style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, hsl(0 84% 93%) 0%, transparent 40%)', animationDuration: '10s' }} />
 
       <div className="container-luxury relative">
         {/* Section Header */}
         <div className="text-center mb-10 md:mb-14 animate-fade-up px-4 md:px-0">
           <span className="section-label mb-3 block">Our Spaces</span>
           <div className="divider-gold mb-4" />
-          <h2 className="text-3xl md:text-5xl font-playfair font-bold text-white mb-3">
+          <h2 className="text-3xl md:text-5xl font-playfair font-bold text-foreground mb-3">
             Our <span className="luxury-text-gradient">Magnificent</span> Spaces
           </h2>
           <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto" style={{ lineHeight: 1.6 }}>
@@ -83,15 +83,15 @@ const VenueSection = () => {
         {/* Mobile: Interactive Tab view for high engagement */}
         <div className="md:hidden px-2">
           {/* Tab buttons bar */}
-          <div className="flex gap-2 overflow-x-auto pb-3 mb-6 scrollbar-hide justify-start border-b border-white/5">
+          <div className="flex gap-2 overflow-x-auto pb-3 mb-6 scrollbar-hide justify-start border-b border-border">
             {venues.map((venue, index) => (
               <button
                 key={index}
                 onClick={() => setActiveMobileVenue(index)}
                 className={`flex-shrink-0 px-4 py-2.5 text-xs font-semibold rounded-full border elegant-transition
                   ${activeMobileVenue === index
-                    ? 'border-accent text-black font-bold'
-                    : 'border-white/10 text-white/60 bg-white/5'
+                    ? 'border-accent text-white font-bold'
+                    : 'border-border text-muted-foreground bg-secondary'
                   }
                 `}
                 style={{
@@ -126,14 +126,14 @@ const VenueSection = () => {
               </div>
             </div>
             <div className="p-5">
-              <p className="text-white/70 text-sm leading-relaxed mb-4">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                 {venues[activeMobileVenue].description}
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 {venues[activeMobileVenue].features.map((feature, fi) => (
                   <div key={fi} className="flex items-center gap-2">
                     <div className="feature-dot" />
-                    <span className="text-xs text-white/80 font-medium">{feature}</span>
+                    <span className="text-xs text-foreground/80 font-medium">{feature}</span>
                   </div>
                 ))}
               </div>
@@ -172,7 +172,7 @@ const VenueSection = () => {
                   }}
                 >
                   <span className="tag-gold mb-4 inline-block">{venue.subtitle}</span>
-                  <h3 className="text-3xl md:text-4xl font-playfair font-bold text-white mb-5 leading-tight">
+                  <h3 className="text-3xl md:text-4xl font-playfair font-bold text-foreground mb-5 leading-tight">
                     {venue.title}
                   </h3>
                   <p className="text-lg text-muted-foreground mb-8 leading-relaxed">

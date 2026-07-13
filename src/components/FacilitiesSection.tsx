@@ -101,14 +101,14 @@ const FacilitiesSection = () => {
     <section id="facilities" className="section-padding bg-background relative overflow-hidden">
       {/* Subtle accent */}
       <div className="absolute top-0 right-0 w-1/2 h-1/2 opacity-20"
-        style={{ background: 'radial-gradient(circle at 80% 10%, hsl(0 95% 10%) 0%, transparent 60%)' }} />
+        style={{ background: 'radial-gradient(circle at 80% 10%, hsl(0 84% 92%) 0%, transparent 60%)' }} />
 
       <div className="container-luxury relative">
         {/* Section Header */}
         <Reveal direction="up" className="text-center mb-10 md:mb-12 px-4 md:px-0">
           <span className="section-label mb-3 block">What We Offer</span>
           <div className="divider-gold mb-4" />
-          <h2 className="text-3xl md:text-5xl font-playfair font-bold text-white mb-3">
+          <h2 className="text-3xl md:text-5xl font-playfair font-bold text-foreground mb-3">
             World-Class <span className="luxury-text-gradient">Facilities</span>
           </h2>
           <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto" style={{ lineHeight: 1.6 }}>
@@ -131,7 +131,7 @@ const FacilitiesSection = () => {
                 <div className="icon-gold w-10 h-10 mb-3">
                   <facility.icon className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-playfair font-semibold text-white text-sm mb-1 line-clamp-1">
+                <h3 className="font-playfair font-semibold text-foreground text-sm mb-1 line-clamp-1">
                   {facility.title}
                 </h3>
                 <p className="text-muted-foreground text-xs leading-relaxed line-clamp-2">
@@ -150,7 +150,7 @@ const FacilitiesSection = () => {
                 <div className="icon-gold w-12 h-12 mx-auto mb-4 group-hover:scale-110 elegant-transition">
                   <facility.icon className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-playfair font-semibold text-white mb-2 text-base">
+                <h3 className="font-playfair font-semibold text-foreground mb-2 text-base">
                   {facility.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">

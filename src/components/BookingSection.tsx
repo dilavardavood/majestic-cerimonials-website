@@ -66,7 +66,7 @@ const BookingSection = () => {
   return (
     <section id="booking" className="section-padding bg-background relative overflow-hidden">
       <div className="absolute inset-0 opacity-25"
-        style={{ background: 'radial-gradient(ellipse at 0% 100%, hsl(0 95% 10%) 0%, transparent 50%)' }} />
+        style={{ background: 'radial-gradient(ellipse at 0% 100%, hsl(0 84% 92%) 0%, transparent 50%)' }} />
 
       <div className="container-luxury relative">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
@@ -74,7 +74,7 @@ const BookingSection = () => {
           <Reveal direction="left">
             <span className="section-label mb-3 block">Reserve Your Date</span>
             <div className="w-12 h-px mb-4" style={{ background: 'var(--gradient-gold)' }} />
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mb-4 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-foreground mb-4 leading-tight">
               Book Your<br />
               <span className="luxury-text-gradient">Celebration</span>
             </h2>
@@ -111,7 +111,7 @@ const BookingSection = () => {
               <div className="absolute top-0 left-8 right-8 h-px"
                 style={{ background: 'var(--gradient-gold)', opacity: 0.6 }} />
 
-              <h3 className="text-2xl font-playfair font-bold text-white mb-7 text-center">
+              <h3 className="text-2xl font-playfair font-bold text-foreground mb-7 text-center">
                 Request a Quote
               </h3>
 
@@ -221,7 +221,7 @@ const BookingSection = () => {
                 >
                   <span className="relative z-10">Submit Booking Request</span>
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 elegant-transition"
-                    style={{ background: 'linear-gradient(135deg, hsl(43 90% 42%) 0%, hsl(265 55% 32%) 100%)' }} />
+                    style={{ background: 'linear-gradient(135deg, hsl(0 84% 42%) 0%, hsl(350 65% 30%) 100%)' }} />
                 </button>
               </form>
             </div>

@@ -35,14 +35,14 @@ const GallerySection = () => {
   return (
     <section id="gallery" className="section-padding bg-background relative overflow-hidden">
       <div className="absolute inset-0 opacity-20"
-        style={{ background: 'radial-gradient(circle at 50% 100%, hsl(0 95% 10%) 0%, transparent 50%)' }} />
+        style={{ background: 'radial-gradient(circle at 50% 100%, hsl(0 84% 93%) 0%, transparent 50%)' }} />
 
       <div className="container-luxury relative">
         {/* Section Header */}
         <Reveal direction="up" className="text-center mb-10 md:mb-12 px-4 md:px-0">
           <span className="section-label mb-3 block">Explore the Venue</span>
           <div className="divider-gold mb-4" />
-          <h2 className="text-3xl md:text-5xl font-playfair font-bold text-white mb-3">
+          <h2 className="text-3xl md:text-5xl font-playfair font-bold text-foreground mb-3">
             Venue <span className="luxury-text-gradient">Gallery</span>
           </h2>
           <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto" style={{ lineHeight: 1.6 }}>

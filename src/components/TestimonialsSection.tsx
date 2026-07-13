@@ -71,17 +71,17 @@ const TestimonialsSection = () => {
   const t = testimonials[currentTestimonial];
 
   return (
-    <section id="testimonials" className="section-padding relative overflow-hidden" style={{ background: 'hsl(0 0% 3%)' }}>
+    <section id="testimonials" className="section-padding relative overflow-hidden" style={{ background: 'hsl(30 30% 97%)' }}>
       {/* Background accent */}
       <div className="absolute inset-0 opacity-30"
-        style={{ background: 'radial-gradient(ellipse at 50% 0%, hsl(0 95% 10%) 0%, transparent 60%)' }} />
+        style={{ background: 'radial-gradient(ellipse at 50% 0%, hsl(0 84% 93%) 0%, transparent 60%)' }} />
 
       <div className="container-luxury relative">
         {/* Section Header */}
         <Reveal direction="up" className="text-center mb-10">
           <span className="section-label mb-3 block">What Our Guests Say</span>
           <div className="divider-gold mb-4" />
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mb-3">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-foreground mb-3">
             Cherished <span className="luxury-text-gradient">Memories</span>
           </h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto" style={{ lineHeight: 1.6 }}>

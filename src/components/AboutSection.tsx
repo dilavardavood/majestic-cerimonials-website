@@ -29,8 +29,8 @@ const AboutSection = () => {
   return (
     <section id="about" className="section-padding bg-background relative overflow-hidden">
       {/* Subtle background texture */}
-      <div className="absolute inset-0 opacity-30"
-        style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, hsl(0 95% 10%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(355 85% 8%) 0%, transparent 50%)' }} />
+      <div className="absolute inset-0 opacity-60"
+        style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, hsl(0 84% 92%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(350 60% 93%) 0%, transparent 50%)' }} />
 
       <div className="container-luxury relative">
         {/* Section intro */}
@@ -42,7 +42,7 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <Reveal direction="left">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-white mb-4 leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-foreground mb-4 leading-tight">
               A Legacy of<br />
               <span className="luxury-text-gradient">Grandeur</span>
             </h2>

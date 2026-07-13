@@ -11,14 +11,14 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative text-white overflow-hidden" style={{ background: 'var(--gradient-elegance)' }}>
+    <footer className="relative text-white overflow-hidden" style={{ background: 'var(--gradient-royal)' }}>
       {/* Top shimmer line */}
       <div className="absolute top-0 left-0 right-0 h-px"
         style={{ background: 'var(--gradient-gold-shimmer)', backgroundSize: '200% auto', animation: 'shimmer-bar 4s linear infinite', opacity: 0.7 }} />
 
       {/* Decorative orb */}
       <div className="absolute bottom-0 right-0 w-96 h-96 opacity-10"
-        style={{ background: 'radial-gradient(circle, hsl(43 90% 60%) 0%, transparent 70%)', filter: 'blur(60px)' }} />
+        style={{ background: 'radial-gradient(circle, hsl(0 84% 55%) 0%, transparent 70%)', filter: 'blur(60px)' }} />
 
       {/* Main Footer */}
       <div className="container-luxury section-padding relative">
@@ -37,7 +37,7 @@ const Footer = () => {
 
             {/* ISO Badge */}
             <div className="inline-flex flex-col p-4 rounded-xl border border-accent/25 relative overflow-hidden"
-              style={{ background: 'hsl(222 47% 8% / 0.5)', backdropFilter: 'blur(8px)' }}>
+              style={{ background: 'hsl(350 40% 10% / 0.5)', backdropFilter: 'blur(8px)' }}>
               <p className="text-sm font-semibold mb-1" style={{ background: 'var(--gradient-gold)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 ISO Recognized Excellence
               </p>

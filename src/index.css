@@ -11,60 +11,60 @@
 
 @layer base {
   :root {
-    /* ── Core Palette (Crimson & Black Theme) ── */
-    --background: 0 0% 2%;            /* Atmospheric Pure Black */
-    --foreground: 0 0% 98%;           /* Clean White */
+    /* ── Core Palette (Ivory & Crimson — Light Theme) ── */
+    --background: 30 33% 98%;         /* Warm Ivory */
+    --foreground: 20 14% 11%;         /* Warm Near-Black */
 
-    --card: 0 0% 5%;                  /* Off-black dark card */
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;                /* Clean White card */
+    --card-foreground: 20 14% 11%;
 
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 11%;
 
     /* Crimson Primary */
-    --primary: 0 95% 55%;             /* Vibrant Crimson */
-    --primary-foreground: 0 0% 98%;
+    --primary: 0 84% 47%;             /* Deep Crimson (light-safe) */
+    --primary-foreground: 0 0% 100%;
 
-    /* Soft Dark Secondary */
-    --secondary: 0 0% 8%;
-    --secondary-foreground: 0 0% 98%;
+    /* Soft Warm Secondary */
+    --secondary: 30 22% 95%;
+    --secondary-foreground: 20 14% 11%;
 
-    /* Soft dark gray muted */
-    --muted: 0 0% 7%;
-    --muted-foreground: 0 0% 65%;    /* Soft silver-gray */
+    /* Soft warm muted */
+    --muted: 30 22% 95%;
+    --muted-foreground: 20 8% 40%;   /* Medium warm gray */
 
-    /* Spotlight Crimson/Red Accent */
-    --accent: 0 95% 55%;              /* Bright Scarlet Red */
-    --accent-foreground: 0 0% 98%;
+    /* Crimson Accent */
+    --accent: 0 84% 47%;
+    --accent-foreground: 0 0% 100%;
 
     /* Royal Wine/Deep Red */
-    --royal: 350 80% 15%;             /* Deep Maroon/Wine */
-    --royal-foreground: 0 0% 98%;
+    --royal: 350 55% 28%;             /* Deep Wine */
+    --royal-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 10%;               /* Dark subtle border */
-    --input: 0 0% 8%;
-    --ring: 0 95% 55%;
+    --border: 25 22% 89%;             /* Warm subtle border */
+    --input: 25 22% 91%;
+    --ring: 0 84% 47%;
 
     --radius: 0.875rem;
 
     /* ── Gradients ── */
-    --gradient-royal: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(355 85% 15%) 100%);
-    --gradient-royal-soft: linear-gradient(160deg, hsl(0 0% 3%) 0%, hsl(355 80% 10%) 50%, hsl(355 90% 18%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(0 95% 50%) 0%, hsl(12 95% 55%) 100%);
-    --gradient-gold-shimmer: linear-gradient(90deg, hsl(0 95% 50%) 0%, hsl(15 100% 60%) 50%, hsl(0 95% 50%) 100%);
-    --gradient-elegance: linear-gradient(160deg, hsl(0 0% 2%) 0%, hsl(0 80% 8%) 40%, hsl(355 80% 14%) 100%);
-    --gradient-hero: linear-gradient(160deg, hsl(0 0% 0% / 0.88) 0%, hsl(355 90% 8% / 0.65) 100%);
-    --gradient-section: linear-gradient(180deg, hsl(0 0% 2%) 0%, hsl(0 0% 4%) 100%);
+    --gradient-royal: linear-gradient(135deg, hsl(350 45% 20%) 0%, hsl(0 55% 30%) 100%);
+    --gradient-royal-soft: linear-gradient(160deg, hsl(30 30% 98%) 0%, hsl(0 45% 96%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(0 84% 48%) 0%, hsl(12 88% 54%) 100%);
+    --gradient-gold-shimmer: linear-gradient(90deg, hsl(0 84% 48%) 0%, hsl(15 92% 56%) 50%, hsl(0 84% 48%) 100%);
+    --gradient-elegance: linear-gradient(160deg, hsl(0 84% 48%) 0%, hsl(350 65% 36%) 100%);
+    --gradient-hero: linear-gradient(160deg, hsl(0 0% 0% / 0.62) 0%, hsl(355 90% 8% / 0.5) 100%);
+    --gradient-section: linear-gradient(180deg, hsl(30 33% 98%) 0%, hsl(30 26% 96%) 100%);
 
-    /* ── Shadows ── */
-    --shadow-royal: 0 32px 64px -16px hsl(0 90% 15% / 0.4), 0 8px 24px -4px hsl(0 0% 0% / 0.5);
-    --shadow-gold: 0 20px 48px -10px hsl(0 95% 50% / 0.35), 0 4px 16px -2px hsl(15 95% 50% / 0.18);
-    --shadow-elegant: 0 12px 32px -6px hsl(0 0% 0% / 0.6);
-    --shadow-card: 0 4px 20px -4px hsl(0 90% 20% / 0.2);
-    --shadow-float: 0 24px 48px -12px hsl(0 90% 15% / 0.3);
+    /* ── Shadows (soft, tuned for light backgrounds) ── */
+    --shadow-royal: 0 32px 64px -16px hsl(0 45% 30% / 0.18), 0 8px 24px -4px hsl(20 20% 20% / 0.10);
+    --shadow-gold: 0 20px 40px -10px hsl(0 84% 48% / 0.30), 0 4px 14px -2px hsl(15 90% 50% / 0.16);
+    --shadow-elegant: 0 12px 32px -6px hsl(20 25% 25% / 0.12);
+    --shadow-card: 0 4px 20px -4px hsl(20 25% 35% / 0.10);
+    --shadow-float: 0 24px 48px -12px hsl(0 45% 30% / 0.16);
 
     /* ── Animation Timings ── */
     --transition-elegant: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -179,8 +179,8 @@
 
   /* ── Backdrop ── */
   .backdrop-luxury {
-    backdrop-filter: blur(16px) saturate(200%);
-    background: hsl(222 47% 10% / 0.82);
+    backdrop-filter: blur(16px) saturate(180%);
+    background: hsl(30 33% 98% / 0.78);
   }
 
   /* ── Parallax ── */
@@ -194,13 +194,13 @@
   /* ── Cards ── */
   .card-luxury {
     @apply bg-card rounded-2xl border;
-    border-color: hsl(43 90% 48% / 0.10);
+    border-color: hsl(25 22% 88%);
     box-shadow: var(--shadow-card);
     transition: var(--transition-elegant);
   }
   .card-luxury:hover {
     box-shadow: var(--shadow-float);
-    border-color: hsl(43 90% 48% / 0.25);
+    border-color: hsl(0 84% 47% / 0.30);
     transform: translateY(-3px);
   }
 
@@ -228,9 +228,9 @@
   .tag-gold {
     font-family: 'DM Sans', sans-serif;
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
-    background: hsl(0 95% 55% / 0.12);
-    color: hsl(0 95% 65%);
-    border: 1px solid hsl(0 95% 55% / 0.25);
+    background: hsl(0 84% 47% / 0.08);
+    color: hsl(0 84% 44%);
+    border: 1px solid hsl(0 84% 47% / 0.22);
   }
 
   /* ── Feature Dot ── */

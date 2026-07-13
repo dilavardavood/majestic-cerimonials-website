@@ -43,16 +43,16 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section-padding relative overflow-hidden" style={{ background: 'hsl(0 0% 3%)' }}>
-      <div className="absolute inset-0 opacity-25"
-        style={{ background: 'radial-gradient(ellipse at 100% 100%, hsl(0 95% 10%) 0%, transparent 50%)' }} />
+    <section id="contact" className="section-padding relative overflow-hidden" style={{ background: 'hsl(30 33% 98%)' }}>
+      <div className="absolute inset-0 opacity-60"
+        style={{ background: 'radial-gradient(ellipse at 100% 100%, hsl(0 84% 93%) 0%, transparent 50%)' }} />
 
       <div className="container-luxury relative">
         {/* Section Header */}
         <Reveal direction="up" className="text-center mb-10">
           <span className="section-label mb-3 block">Reach Out</span>
           <div className="divider-gold mb-4" />
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mb-3">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-foreground mb-3">
             Get In <span className="luxury-text-gradient">Touch</span>
           </h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto" style={{ lineHeight: 1.6 }}>
@@ -64,7 +64,7 @@ const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-14">
           {/* Contact Info */}
           <Reveal direction="left">
-            <h3 className="text-2xl font-playfair font-bold text-white mb-8">
+            <h3 className="text-2xl font-playfair font-bold text-foreground mb-8">
               Contact Information
             </h3>
 
@@ -107,7 +107,7 @@ const ContactSection = () => {
 
           {/* Map */}
           <Reveal direction="right" delay={120}>
-            <h3 className="text-2xl font-playfair font-bold text-white mb-8">
+            <h3 className="text-2xl font-playfair font-bold text-foreground mb-8">
               Find Us
             </h3>
 

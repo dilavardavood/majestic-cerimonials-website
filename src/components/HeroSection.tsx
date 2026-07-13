@@ -124,7 +124,7 @@ const HeroSection = () => {
         {/* Full Image background - objectPosition aligns seats with the spotlight center */}
         <img 
           src={seatsImage} 
-          alt="Theater Seats Background" 
+          alt="Grand branded seating hall at Majestic Ceremonials convention center in Triprayar, Kerala"
           className="w-full h-full object-cover filter brightness-[0.98] contrast-[1.04]"
           style={{ objectPosition: isMobile ? 'center 48%' : 'center 46%' }}
         />

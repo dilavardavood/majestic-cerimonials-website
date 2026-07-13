@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        'playfair': ['Playfair Display', 'serif'],
-        'inter': ['Inter', 'sans-serif'],
+        'dm-sans': ['DM Sans', 'sans-serif'],
+        'inter': ['DM Sans', 'sans-serif'],
+        'playfair': ['Cinzel', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

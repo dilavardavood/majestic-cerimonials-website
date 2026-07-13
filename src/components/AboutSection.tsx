@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, Crown, Star, Users } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 
 const AboutSection = () => {
   const features = [
@@ -26,55 +27,69 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="section-padding bg-background">
-      <div className="container-luxury">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+    <section id="about" className="section-padding bg-background relative overflow-hidden">
+      {/* Subtle background texture */}
+      <div className="absolute inset-0 opacity-30"
+        style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, hsl(0 95% 10%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(355 85% 8%) 0%, transparent 50%)' }} />
+
+      <div className="container-luxury relative">
+        {/* Section intro */}
+        <Reveal direction="up" className="flex flex-col items-center mb-10 text-center">
+          <span className="section-label mb-3">Who We Are</span>
+          <div className="divider-gold mb-3" />
+        </Reveal>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
-          <div className="animate-fade-up">
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">
-              A Legacy of 
-              <span className="luxury-text-gradient"> Grandeur</span>
+          <Reveal direction="left">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-white mb-4 leading-tight">
+              A Legacy of<br />
+              <span className="luxury-text-gradient">Grandeur</span>
             </h2>
-            
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Majestic Ceremonials stands as Kerala's premier convention center, 
-              where timeless elegance meets modern sophistication. Our heritage 
-              of excellence spans decades, creating magical moments for countless 
+
+            <p className="text-base text-muted-foreground mb-4" style={{ lineHeight: 1.65 }}>
+              Majestic Ceremonials stands as Kerala's premier convention center,
+              where timeless elegance meets modern sophistication. Our heritage
+              of excellence spans decades, creating magical moments for countless
               families and their most treasured celebrations.
             </p>
-            
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              From intimate gatherings to grand celebrations, we transform your 
-              vision into reality with meticulous attention to detail, world-class 
+
+            <p className="text-base text-muted-foreground mb-6" style={{ lineHeight: 1.65 }}>
+              From intimate gatherings to grand celebrations, we transform your
+              vision into reality with meticulous attention to detail, world-class
               facilities, and unparalleled service that defines luxury hospitality.
             </p>
-            
-            <div className="bg-card rounded-lg p-6 royal-shadow border border-accent/10">
-              <p className="text-primary font-semibold mb-2">ISO Recognized Excellence</p>
-              <p className="text-muted-foreground">
-                Our commitment to quality and service excellence has earned us 
-                ISO recognition, setting the gold standard for event venues in Kerala.
-              </p>
-            </div>
-          </div>
-          
-          {/* Right Content - Features Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 animate-slide-up">
-            {features.map((feature, index) => (
-              <div 
-                key={index}
-                className="bg-card p-6 rounded-lg elegant-transition hover:shadow-elegant border border-accent/5 hover:border-accent/20 group"
-              >
-                <div className="w-12 h-12 bg-gradient-gold rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 elegant-transition">
-                  <feature.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-playfair font-semibold text-primary mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {feature.description}
+
+            {/* ISO Badge */}
+            <div className="relative bg-card rounded-2xl p-6 border border-accent/15 overflow-hidden"
+              style={{ boxShadow: 'var(--shadow-card)' }}>
+              <div className="absolute top-0 left-0 w-1 h-full rounded-l-2xl" style={{ background: 'var(--gradient-gold)' }} />
+              <div className="pl-4">
+                <p className="font-playfair text-lg font-semibold text-primary mb-2">ISO Recognized Excellence</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Our commitment to quality and service excellence has earned us
+                  ISO recognition, setting the gold standard for event venues in Kerala.
                 </p>
               </div>
+            </div>
+          </Reveal>
+
+          {/* Right Content - Features Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {features.map((feature, index) => (
+              <Reveal key={index} direction="right" delay={index * 90} className="h-full">
+                <div className="card-luxury p-6 group cursor-default h-full">
+                  <div className="icon-gold w-12 h-12 mb-5 group-hover:scale-110 elegant-transition">
+                    <feature.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="text-lg font-playfair font-bold text-primary mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

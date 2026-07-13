@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar, Users, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Reveal from '@/components/Reveal';
 
 const BookingSection = () => {
   const { toast } = useToast();
@@ -19,13 +20,10 @@ const BookingSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the data to your backend
     toast({
       title: "Booking Request Submitted!",
       description: "We'll contact you within 24 hours to discuss your celebration.",
     });
-    
-    // Reset form
     setFormData({
       name: '',
       email: '',
@@ -44,139 +42,150 @@ const BookingSection = () => {
     }));
   };
 
+  const highlights = [
+    {
+      icon: Heart,
+      title: 'Personalized Planning',
+      description: 'Tailored to your vision and preferences'
+    },
+    {
+      icon: Users,
+      title: 'Expert Team',
+      description: 'Professional event coordinators at your service'
+    },
+    {
+      icon: Calendar,
+      title: 'Flexible Scheduling',
+      description: 'Available for dates throughout the year'
+    }
+  ];
+
+  const labelClass = "block text-sm font-semibold text-foreground/70 mb-2";
+  const inputClass = "w-full px-4 py-3 border border-border rounded-xl bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/60 elegant-transition text-sm placeholder:text-muted-foreground/50";
+
   return (
-    <section id="booking" className="section-padding bg-muted/30">
-      <div className="container-luxury">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+    <section id="booking" className="section-padding bg-background relative overflow-hidden">
+      <div className="absolute inset-0 opacity-25"
+        style={{ background: 'radial-gradient(ellipse at 0% 100%, hsl(0 95% 10%) 0%, transparent 50%)' }} />
+
+      <div className="container-luxury relative">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left Content */}
-          <div className="animate-fade-up">
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">
-              Book Your <span className="luxury-text-gradient">Celebration</span>
+          <Reveal direction="left">
+            <span className="section-label mb-3 block">Reserve Your Date</span>
+            <div className="w-12 h-px mb-4" style={{ background: 'var(--gradient-gold)' }} />
+            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mb-4 leading-tight">
+              Book Your<br />
+              <span className="luxury-text-gradient">Celebration</span>
             </h2>
-            
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Let us transform your special day into an extraordinary celebration. 
-              Our team of experts will work with you to create an unforgettable experience 
+
+            <p className="text-base text-muted-foreground mb-7" style={{ lineHeight: 1.65 }}>
+              Let us transform your special day into an extraordinary celebration.
+              Our team of experts will work with you to create an unforgettable experience
               that reflects your unique story and style.
             </p>
-            
-            {/* Features */}
-            <div className="space-y-4 mb-8">
-              {[
-                {
-                  icon: Heart,
-                  title: 'Personalized Planning',
-                  description: 'Tailored to your vision and preferences'
-                },
-                {
-                  icon: Users,
-                  title: 'Expert Team',
-                  description: 'Professional event coordinators at your service'
-                },
-                {
-                  icon: Calendar,
-                  title: 'Flexible Scheduling',
-                  description: 'Available for dates throughout the year'
-                }
-              ].map((feature, index) => (
-                <div key={index} className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-gradient-gold rounded-lg flex items-center justify-center flex-shrink-0">
-                    <feature.icon className="w-5 h-5 text-primary" />
+
+            {/* Highlights */}
+            <div className="space-y-4">
+              {highlights.map((item, index) => (
+                <div key={index} className="flex items-start gap-4 group">
+                  <div className="icon-gold w-11 h-11 flex-shrink-0 group-hover:scale-110 elegant-transition">
+                    <item.icon className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-primary">{feature.title}</h4>
-                    <p className="text-muted-foreground text-sm">{feature.description}</p>
+                    <h4 className="font-semibold text-primary text-sm">{item.title}</h4>
+                    <p className="text-muted-foreground text-sm">{item.description}</p>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right Content - Booking Form */}
-          <div className="animate-slide-up">
-            <form onSubmit={handleSubmit} className="bg-card p-8 rounded-lg royal-shadow border border-accent/10">
-              <h3 className="text-2xl font-playfair font-bold text-primary mb-6 text-center">
+          {/* Form */}
+          <Reveal direction="right" delay={120}>
+            <div
+              className="bg-card rounded-3xl p-7 md:p-9 border border-accent/10 relative overflow-hidden"
+              style={{ boxShadow: 'var(--shadow-royal)' }}
+            >
+              {/* Top shimmer */}
+              <div className="absolute top-0 left-8 right-8 h-px"
+                style={{ background: 'var(--gradient-gold)', opacity: 0.6 }} />
+
+              <h3 className="text-2xl font-playfair font-bold text-white mb-7 text-center">
                 Request a Quote
               </h3>
-              
-              <div className="space-y-4">
+
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-muted-foreground mb-2">
-                      Full Name *
-                    </label>
-                    <Input
+                    <label className={labelClass}>Full Name *</label>
+                    <input
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       required
                       placeholder="Enter your name"
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-muted-foreground mb-2">
-                      Phone Number *
-                    </label>
-                    <Input
+                    <label className={labelClass}>Phone Number *</label>
+                    <input
                       name="phone"
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       required
                       placeholder="+91 9876543210"
+                      className={inputClass}
                     />
                   </div>
                 </div>
-                
+
                 <div>
-                  <label className="block text-sm font-medium text-muted-foreground mb-2">
-                    Email Address *
-                  </label>
-                  <Input
+                  <label className={labelClass}>Email Address *</label>
+                  <input
                     name="email"
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
                     required
                     placeholder="your@email.com"
+                    className={inputClass}
                   />
                 </div>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-muted-foreground mb-2">
-                      Event Date
-                    </label>
-                    <Input
+                    <label className={labelClass}>Event Date</label>
+                    <input
                       name="eventDate"
                       type="date"
                       value={formData.eventDate}
                       onChange={handleChange}
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-muted-foreground mb-2">
-                      Guest Count
-                    </label>
-                    <Input
+                    <label className={labelClass}>Guest Count</label>
+                    <input
                       name="guestCount"
                       type="number"
                       value={formData.guestCount}
                       onChange={handleChange}
                       placeholder="e.g. 500"
+                      className={inputClass}
                     />
                   </div>
                 </div>
-                
+
                 <div>
-                  <label className="block text-sm font-medium text-muted-foreground mb-2">
-                    Event Type
-                  </label>
+                  <label className={labelClass}>Event Type</label>
                   <select
                     name="eventType"
                     value={formData.eventType}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className={inputClass}
                   >
                     <option value="">Select Event Type</option>
                     <option value="wedding">Wedding</option>
@@ -187,26 +196,36 @@ const BookingSection = () => {
                     <option value="other">Other</option>
                   </select>
                 </div>
-                
+
                 <div>
-                  <label className="block text-sm font-medium text-muted-foreground mb-2">
-                    Additional Message
-                  </label>
-                  <Textarea
+                  <label className={labelClass}>Additional Message</label>
+                  <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your event vision, special requirements, or any questions..."
                     rows={4}
+                    className={inputClass}
+                    style={{ resize: 'none' }}
                   />
                 </div>
-                
-                <Button type="submit" variant="hero" size="lg" className="w-full">
-                  Submit Booking Request
-                </Button>
-              </div>
-            </form>
-          </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-4 rounded-xl font-semibold text-sm elegant-transition relative overflow-hidden group"
+                  style={{
+                    background: 'var(--gradient-elegance)',
+                    color: 'white',
+                    boxShadow: 'var(--shadow-royal)'
+                  }}
+                >
+                  <span className="relative z-10">Submit Booking Request</span>
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 elegant-transition"
+                    style={{ background: 'linear-gradient(135deg, hsl(43 90% 42%) 0%, hsl(265 55% 32%) 100%)' }} />
+                </button>
+              </form>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

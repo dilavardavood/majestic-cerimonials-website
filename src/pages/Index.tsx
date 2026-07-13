@@ -8,34 +8,14 @@ import GallerySection from '@/components/GallerySection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import BookingSection from '@/components/BookingSection';
 import ContactSection from '@/components/ContactSection';
+import ReadyToBookSection from '@/components/ReadyToBookSection';
 import Footer from '@/components/Footer';
 
 const Index = () => {
   useEffect(() => {
-    // Add smooth scrolling behavior to the page
+    // Add smooth scrolling behavior to the page.
+    // Per-widget scroll reveals are handled by the <Reveal> component in each section.
     document.documentElement.style.scrollBehavior = 'smooth';
-    
-    // Add intersection observer for animations
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-fade-up');
-        }
-      });
-    }, observerOptions);
-
-    // Observe all sections
-    const sections = document.querySelectorAll('section');
-    sections.forEach((section) => observer.observe(section));
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
-    };
   }, []);
 
   return (
@@ -66,6 +46,9 @@ const Index = () => {
 
       {/* Contact Section */}
       <ContactSection />
+
+      {/* Ready to Book CTA (full-width white band above footer) */}
+      <ReadyToBookSection />
 
       {/* Footer */}
       <Footer />

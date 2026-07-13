@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 
 const TestimonialsSection = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const testimonials = [
     {
@@ -49,99 +51,118 @@ const TestimonialsSection = () => {
     }
   ];
 
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+  const goTo = (index: number) => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentTestimonial(index);
+      setIsAnimating(false);
+    }, 200);
   };
 
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => prev === 0 ? testimonials.length - 1 : prev - 1);
-  };
+  const nextTestimonial = () => goTo((currentTestimonial + 1) % testimonials.length);
+  const prevTestimonial = () => goTo(currentTestimonial === 0 ? testimonials.length - 1 : currentTestimonial - 1);
 
   useEffect(() => {
-    const interval = setInterval(nextTestimonial, 5000);
+    const interval = setInterval(nextTestimonial, 5500);
     return () => clearInterval(interval);
-  }, []);
+  }, [currentTestimonial]);
+
+  const t = testimonials[currentTestimonial];
 
   return (
-    <section id="testimonials" className="section-padding bg-background">
-      <div className="container-luxury">
+    <section id="testimonials" className="section-padding relative overflow-hidden" style={{ background: 'hsl(0 0% 3%)' }}>
+      {/* Background accent */}
+      <div className="absolute inset-0 opacity-30"
+        style={{ background: 'radial-gradient(ellipse at 50% 0%, hsl(0 95% 10%) 0%, transparent 60%)' }} />
+
+      <div className="container-luxury relative">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">
+        <Reveal direction="up" className="text-center mb-10">
+          <span className="section-label mb-3 block">What Our Guests Say</span>
+          <div className="divider-gold mb-4" />
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mb-3">
             Cherished <span className="luxury-text-gradient">Memories</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Hear from the families who have celebrated life's most precious moments with us. 
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto" style={{ lineHeight: 1.6 }}>
+            Hear from the families who have celebrated life's most precious moments with us.
             Their joy is our greatest achievement.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Testimonial Carousel */}
-        <div className="relative max-w-4xl mx-auto">
-          <div className="bg-gradient-royal p-8 md:p-12 rounded-lg royal-shadow animate-fade-up">
-            {/* Quote Icon */}
-            <div className="flex justify-center mb-6">
-              <Quote className="w-12 h-12 text-accent" />
+        {/* Testimonial Card */}
+        <Reveal direction="scale" className="relative max-w-3xl mx-auto">
+          {/* Card */}
+          <div
+            className="rounded-3xl p-8 md:p-12 text-center relative overflow-hidden"
+            style={{
+              background: 'var(--gradient-elegance)',
+              boxShadow: 'var(--shadow-royal)',
+              opacity: isAnimating ? 0.6 : 1,
+              transition: 'opacity 0.2s ease'
+            }}
+          >
+            {/* Shimmer top border */}
+            <div className="absolute top-0 left-12 right-12 h-px"
+              style={{ background: 'var(--gradient-gold-shimmer)', backgroundSize: '200% auto', animation: 'shimmer-bar 3s linear infinite', opacity: 0.6 }} />
+
+            {/* Stars */}
+            <div className="flex justify-center gap-1 mb-6 mt-2">
+              {[...Array(t.rating)].map((_, i) => (
+                <Star key={i} className="w-5 h-5 text-amber-400 fill-amber-400" />
+              ))}
             </div>
-            
-            {/* Testimonial Content */}
-            <div className="text-center text-white">
-              <p className="text-lg md:text-xl leading-relaxed mb-8 italic">
-                "{testimonials[currentTestimonial].text}"
-              </p>
-              
-              {/* Rating */}
-              <div className="flex justify-center mb-4">
-                {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-accent fill-current" />
-                ))}
-              </div>
-              
-              {/* Author Info */}
-              <div className="border-t border-white/20 pt-6">
-                <h4 className="font-playfair text-xl font-semibold mb-1">
-                  {testimonials[currentTestimonial].name}
-                </h4>
-                <p className="text-accent font-medium mb-1">
-                  {testimonials[currentTestimonial].event}
-                </p>
-                <p className="text-white/70 text-sm">
-                  {testimonials[currentTestimonial].location}
-                </p>
-              </div>
+
+            {/* Text */}
+            <p className="text-lg md:text-xl leading-relaxed mb-8 text-white/90 italic max-w-2xl mx-auto">
+              "{t.text}"
+            </p>
+
+            {/* Author */}
+            <div className="border-t border-white/15 pt-6">
+              <h4 className="font-playfair text-xl font-semibold text-white mb-1">
+                {t.name}
+              </h4>
+              <p className="text-amber-400 text-sm font-medium mb-1">{t.event}</p>
+              <p className="text-white/50 text-xs">{t.location}</p>
             </div>
           </div>
-          
+
           {/* Navigation Buttons */}
           <button
             onClick={prevTestimonial}
-            className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-card rounded-full p-3 royal-shadow hover:shadow-gold elegant-transition hover:scale-110"
+            className="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-card rounded-full flex items-center justify-center elegant-transition hover:scale-110 hover:shadow-gold"
+            style={{ boxShadow: 'var(--shadow-elegant)' }}
+            aria-label="Previous testimonial"
           >
-            <ChevronLeft className="w-6 h-6 text-primary" />
+            <ChevronLeft className="w-5 h-5 text-primary" />
           </button>
-          
+
           <button
             onClick={nextTestimonial}
-            className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-card rounded-full p-3 royal-shadow hover:shadow-gold elegant-transition hover:scale-110"
+            className="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-card rounded-full flex items-center justify-center elegant-transition hover:scale-110 hover:shadow-gold"
+            style={{ boxShadow: 'var(--shadow-elegant)' }}
+            aria-label="Next testimonial"
           >
-            <ChevronRight className="w-6 h-6 text-primary" />
+            <ChevronRight className="w-5 h-5 text-primary" />
           </button>
-          
-          {/* Dots Indicator */}
-          <div className="flex justify-center mt-8 space-x-2">
+
+          {/* Dots */}
+          <div className="flex justify-center mt-8 gap-2">
             {testimonials.map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentTestimonial(index)}
-                className={`w-3 h-3 rounded-full elegant-transition ${
-                  index === currentTestimonial 
-                    ? 'bg-accent' 
-                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/60'
+                onClick={() => goTo(index)}
+                aria-label={`Go to testimonial ${index + 1}`}
+                className={`rounded-full elegant-transition ${
+                  index === currentTestimonial
+                    ? 'w-8 h-2.5 bg-accent'
+                    : 'w-2.5 h-2.5 bg-muted-foreground/25 hover:bg-muted-foreground/50'
                 }`}
               />
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

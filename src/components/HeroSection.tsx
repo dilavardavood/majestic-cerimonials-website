@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
-import seatsImage from '../assets/ChatGPT Image Jul 13, 2026, 05_20_11 PM.png';
+import seatsImage from '../assets/ChatGPT Image Jul 14, 2026, 08_15_54 AM.png';
 
 interface Particle {
   id: number;

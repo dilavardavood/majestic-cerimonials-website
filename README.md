@@ -1,73 +1,63 @@
-# Welcome to your Lovable project
+# Majestic Ceremonials Website
 
-## Project info
+Marketing website for **Majestic Ceremonials**, a wedding and convention center in Triprayar, Kerala. It is a single-page site with these sections: hero, about, venue, facilities, gallery, testimonials, booking and contact.
 
-**URL**: https://lovable.dev/projects/7c4d27a2-14f3-4377-9e7f-067b707559f2
+## Tech stack
 
-## How can I edit this code?
+- [React 18](https://react.dev/) with [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for the dev server and production build
+- [Tailwind CSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) components (built on Radix UI)
+- [React Router](https://reactrouter.com/) for client-side routing
 
-There are several ways of editing your application.
+## Getting started
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/7c4d27a2-14f3-4377-9e7f-067b707559f2) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+You need Node.js 22.12 or later.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The dev server runs at http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Scripts
 
-**Use GitHub Codespaces**
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`     | Start the dev server with hot reload           |
+| `npm run build`   | Build the production site into `dist/`         |
+| `npm run preview` | Serve the production build locally to check it |
+| `npm run lint`    | Run ESLint                                     |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project structure
 
-## What technologies are used for this project?
+```
+public/              Static files served as-is (favicon, robots.txt, social share image)
+src/
+  assets/            Venue photos used by the site
+  components/        Page sections (HeroSection, GallerySection, ...)
+  components/ui/     shadcn/ui components
+  pages/             Routes: Index (home) and NotFound (404)
+netlify.toml         Netlify build, redirect and header settings
+```
 
-This project is built with:
+To change the site's content, edit the section components in `src/components/`. Page title, description and social share tags are in `index.html`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Deployment
 
-## How can I deploy this project?
+The site is deployed on [Netlify](https://www.netlify.com/). All settings are in `netlify.toml`:
 
-Simply open [Lovable](https://lovable.dev/projects/7c4d27a2-14f3-4377-9e7f-067b707559f2) and click on Share -> Publish.
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+- **Redirects:** every path serves `index.html`, so React Router can show the 404 page for unknown URLs
+- **Headers:** basic security headers, and long-term caching for the fingerprinted files in `/assets/`
 
-## Can I connect a custom domain to my Lovable project?
+With the repository connected to Netlify, every push to `main` builds and deploys the site. To set it up the first time, go to **Add new site → Import an existing project** in Netlify and pick this repository. Netlify reads `netlify.toml`, so the build settings need no changes.
 
-Yes, you can!
+## Security
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Check dependencies for known vulnerabilities with:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+```sh
+npm audit
+```

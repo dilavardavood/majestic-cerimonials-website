@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter } from 'lucide-react';
+import { PHONE_NUMBERS, PRIMARY_PHONE, SECONDARY_PHONE } from '@/lib/contact';
 import { Button } from '@/components/ui/button';
 
 const ContactSection = () => {
@@ -16,9 +17,7 @@ const ContactSection = () => {
     {
       icon: Phone,
       title: 'Phone',
-      details: [
-        '+91 92764 00400'
-      ]
+      details: PHONE_NUMBERS.map((phone) => phone.display)
     },
     {
       icon: Mail,
@@ -113,10 +112,16 @@ const ContactSection = () => {
               <Button 
                 variant="hero" 
                 size="lg"
-                onClick={() => window.location.href = 'tel:+919276400400'}
+                onClick={() => window.location.href = PRIMARY_PHONE.tel}
               >
-                Call Now: +91 92764 00400
+                Call Now: {PRIMARY_PHONE.display}
               </Button>
+              <p className="text-white/90 mt-3 text-sm">
+                or call{' '}
+                <a href={SECONDARY_PHONE.tel} className="font-semibold text-white hover:text-accent elegant-transition">
+                  {SECONDARY_PHONE.display}
+                </a>
+              </p>
             </div>
           </div>
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Heart, Phone, Mail, MapPin } from 'lucide-react';
+import { PHONE_NUMBERS } from '@/lib/contact';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -70,14 +71,19 @@ const Footer = () => {
                 </div>
               </div>
               
-              <div className="flex items-center space-x-3">
-                <Phone className="w-5 h-5 text-accent flex-shrink-0" />
-                <a 
-                  href="tel:+919276400400" 
-                  className="text-white/80 hover:text-accent elegant-transition text-sm"
-                >
-                  +91 92764 00400
-                </a>
+              <div className="flex items-start space-x-3">
+                <Phone className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
+                <div className="flex flex-col space-y-1">
+                  {PHONE_NUMBERS.map((phone) => (
+                    <a
+                      key={phone.tel}
+                      href={phone.tel}
+                      className="text-white/80 hover:text-accent elegant-transition text-sm"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
               </div>
               
               <div className="flex items-center space-x-3">

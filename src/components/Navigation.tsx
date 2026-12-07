@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
+import { PHONE_NUMBERS } from '@/lib/contact';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,8 +68,17 @@ const Navigation = () => {
           {/* Contact Info & CTA */}
           <div className="hidden lg:flex items-center space-x-4">
             <div className="flex items-center text-white/80 text-sm">
-              <Phone className="w-4 h-4 mr-1" />
-              <span>+91 92764 00400</span>
+              <Phone className="w-4 h-4 mr-1.5 flex-shrink-0" />
+              <div className="flex flex-col xl:flex-row xl:items-center leading-tight">
+                {PHONE_NUMBERS.map((phone, index) => (
+                  <span key={phone.tel} className="whitespace-nowrap">
+                    {index > 0 && <span className="hidden xl:inline mx-1.5 text-white/40">|</span>}
+                    <a href={phone.tel} className="hover:text-accent elegant-transition">
+                      {phone.display}
+                    </a>
+                  </span>
+                ))}
+              </div>
             </div>
             <Button
               variant="hero"
